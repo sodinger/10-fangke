@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="card">
+    <view class="field-label">{{editing ? '编辑联系信息' : '新增联系信息'}}</view>
+    <view class="muted tip">保存后访客端「联系我们」即时生效。留空的项不显示；联系电话与微信号至少填一项。</view>
+
+    <view class="field">
+      <view class="field-label">联系人 / 单位名称 <span class="req">*</span></view>
+      <input class="input" value="{{name}}" data-key="name" bindinput="onField" placeholder="如：万象社区物业服务中心" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">联系电话</view>
+      <input class="input" value="{{phone}}" data-key="phone" bindinput="onField" placeholder="座机或手机号，访客可一键拨打" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">微信号</view>
+      <input class="input" value="{{wechat}}" data-key="wechat" bindinput="onField" placeholder="访客可一键复制" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">服务时间</view>
+      <input class="input" value="{{serviceTime}}" data-key="serviceTime" bindinput="onField" placeholder="默认 08:00-18:00，留空则不显示" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">补充说明</view>
+      <textarea class="textarea" value="{{note}}" data-key="note" bindinput="onField" placeholder="如：如遇登记问题可联系物业" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-primary" disabled="{{saving}}" bindtap="save">{{editing ? '保存修改' : '添加'}}</button>
+      <button wx:if="{{editing}}" class="btn btn-ghost" bindtap="reset">取消</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{list.length === 0}}" class="empty">暂无联系信息，请先添加</view>
+
+  <view wx:else class="card list">
+    <view class="list-title">已有联系信息（{{list.length}} 条）</view>
+    <view class="list-item" wx:for="{{list}}" wx:key="_id">
+      <view class="item-name">{{item.name}}</view>
+      <view class="item-sub" wx:if="{{item.phone}}">电话：{{item.phone}}</view>
+      <view class="item-sub" wx:if="{{item.wechat}}">微信：{{item.wechat}}</view>
+      <view class="item-sub" wx:if="{{item.serviceTime}}">服务时间：{{item.serviceTime}}</view>
+      <view class="item-sub" wx:if="{{item.note}}">{{item.note}}</view>
+      <view class="item-actions">
+        <button class="btn btn-ghost btn-sm" data-id="{{item._id}}" bindtap="edit">编辑</button>
+        <button class="btn btn-danger btn-sm" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

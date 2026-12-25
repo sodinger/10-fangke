@@ -1,0 +1,111 @@
+<view class="page">
+  <block wx:if="{{role === 'admin'}}">
+    <!-- 门卫列表 -->
+    <view class="card">
+      <view class="row between">
+        <view class="title">门卫管理</view>
+        <button class="btn btn-primary btn-sm" bindtap="openCreate">+ 新增</button>
+      </view>
+      <view class="subtitle">共 {{guards.length}} 名门卫。点击门卫可编辑，查看其负责门口与工作量。</view>
+      <view class="divider"></view>
+
+      <view wx:if="{{loading}}" class="empty">加载中…</view>
+      <view wx:elif="{{guards.length === 0}}" class="empty">暂无门卫，点右上角新增</view>
+
+      <view wx:else class="guard-list">
+        <view class="guard-item" wx:for="{{guards}}" wx:key="_id" data-id="{{item.openid}}" bindtap="openEdit">
+          <view class="row between">
+            <view class="guard-name">{{item.nickname || '未命名门卫'}}<span class="self" wx:if="{{item.openid === selfOpenid}}">（我）</span></view>
+            <view class="tag tag-approved">门卫</view>
+          </view>
+          <view class="guard-openid">{{item.openid}}</view>
+          <view class="guard-gates">
+            <block wx:if="{{item.gateNames}}">负责门口：{{item.gateNames}}</block>
+            <block wx:else><span class="muted">未分配门口</span></block>
+          </view>
+          <view class="workload">
+            <view class="wl-cell">
+              <view class="wl-num wl-pending">{{item.pending}}</view>
+              <view class="wl-label">待审核</view>
+            </view>
+            <view class="wl-cell">
+              <view class="wl-num wl-today">{{item.todayReviewed}}</view>
+              <view class="wl-label">今日已审</view>
+            </view>
+            <view class="wl-cell">
+              <view class="wl-num">{{item.totalReviewed}}</view>
+              <view class="wl-label">累计审核</view>
+            </view>
+            <button class="btn btn-ghost btn-sm wl-btn" data-id="{{item.openid}}" catchtap="viewHistory">审核记录</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="note">提示：门卫需先用微信打开小程序，管理员在首页可查看其 openid 后新增。工作量按门卫负责门口的待审记录，及其本人审核过的记录统计。</view>
+  </block>
+
+  <view wx:else class="card">
+    <view class="empty">仅管理员可访问门卫管理</view>
+  </view>
+
+  <!-- 新增 / 编辑 弹窗 -->
+  <view class="modal-mask" wx:if="{{showEditor}}" bindtap="closeEditor">
+    <view class="modal" catchtap="noop">
+      <view class="row between">
+        <view class="modal-title">{{editorTitle}}</view>
+        <view class="modal-close" bindtap="closeEditor">✕</view>
+      </view>
+      <view class="divider"></view>
+
+      <view class="field">
+        <view class="field-label">门卫 openid</view>
+        <input class="input" value="{{editOpenid}}" data-key="editOpenid" bindinput="onField" placeholder="对方在首页可查看自己的 openid" />
+      </view>
+
+      <view class="field">
+        <view class="field-label">昵称（选填）</view>
+        <input class="input" value="{{editNickname}}" data-key="editNickname" bindinput="onField" placeholder="便于识别" />
+      </view>
+
+      <view class="field">
+        <view class="field-label">负责门口（可多选）</view>
+        <view wx:if="{{gates.length === 0}}" class="muted">暂无门口，请先在「门口管理」添加</view>
+        <view class="gate-list">
+          <view wx:for="{{gates}}" wx:key="_id"
+                class="gate-chip {{editGateSelected[item._id] ? 'gate-chip-on' : ''}}"
+                data-id="{{item._id}}" bindtap="toggleGate">
+            {{gateNames[item._id]}}
+          </view>
+        </view>
+      </view>
+
+      <button class="btn btn-primary btn-block" bindtap="saveGuard">保存</button>
+      <button wx:if="{{editOpenid}}" class="btn btn-danger btn-block" bindtap="removeGuard">移除门卫</button>
+    </view>
+  </view>
+
+  <!-- 审核记录弹窗 -->
+  <view class="modal-mask" wx:if="{{showHistory}}" bindtap="closeHistory">
+    <view class="modal" catchtap="noop">
+      <view class="row between">
+        <view class="modal-title">{{historyTitle}}</view>
+        <view class="modal-close" bindtap="closeHistory">✕</view>
+      </view>
+      <view class="divider"></view>
+
+      <view wx:if="{{historyLoading}}" class="empty">加载中…</view>
+      <view wx:elif="{{historyRecords.length === 0}}" class="empty">暂无审核记录</view>
+      <view wx:else class="history-list">
+        <view class="history-item" wx:for="{{historyRecords}}" wx:key="_id">
+          <view class="row between">
+            <view class="history-name">{{item.name || '访客'}} <span class="plate" wx:if="{{item.plateNo}}">{{item.plateNo}}</span></view>
+            <view class="tag {{item.status === 'approved' ? 'tag-approved' : 'tag-rejected'}}">{{item.status === 'approved' ? '通过' : '不通过'}}</view>
+          </view>
+          <view class="history-meta">【{{item.communityName || '未分组'}}】{{item.gateName}} · {{item.timeText}}</view>
+          <view class="history-note" wx:if="{{item.reviewNote}}">备注：{{item.reviewNote}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

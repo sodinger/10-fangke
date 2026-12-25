@@ -1,0 +1,64 @@
+.tip {
+  background: var(--brand-light);
+  color: var(--brand);
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  margin-bottom: 24rpx;
+}
+
+.visit-date {
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+  background: #eef4f1;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #2b5c4a;
+}
+
+.time-grid {
+  display: flex;
+  gap: 20rpx;
+}
+
+.time-cell {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-cell .picker {
+  margin-top: 10rpx;
+  margin-bottom: 10rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 12rpx;
+  padding: 20rpx 24rpx;
+  background: #eef4f1;
+  border-radius: 12rpx;
+}
+
+.location-name {
+  font-size: 30rpx;
+  color: #2b5c4a;
+  font-weight: 500;
+}
+
+.location-gate {
+  font-size: 24rpx;
+  color: #fff;
+  background: #2b5c4a;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 小区 / 门口选择器：视觉与全局 input 一致，仅补顶部间距 */
+.field .picker {
+  margin-top: 12rpx;
+}
+.picker-placeholder { color: var(--ink-3); }

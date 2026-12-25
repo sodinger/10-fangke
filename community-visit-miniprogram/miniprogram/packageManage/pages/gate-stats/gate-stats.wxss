@@ -1,0 +1,15 @@
+.page { padding: 24rpx; }
+.summary { background: #2b5c4a; border-radius: 16rpx; padding: 40rpx; text-align: center; color: #fff; }
+.summary-num { font-size: 72rpx; font-weight: 500; line-height: 1; }
+.summary-label { font-size: 26rpx; opacity: 0.85; margin-top: 12rpx; }
+.list { margin-top: 24rpx; }
+.stat-item { padding: 24rpx 0; border-bottom: 1rpx solid #eee; }
+.stat-item:last-child { border-bottom: none; }
+.stat-head { font-size: 30rpx; font-weight: 500; color: var(--foreground, #222); margin-bottom: 20rpx; }
+.stat-grid { display: flex; }
+.stat-cell { flex: 1; text-align: center; }
+.stat-num { font-size: 40rpx; font-weight: 500; color: var(--foreground, #333); }
+.stat-label { font-size: 24rpx; color: #888; margin-top: 8rpx; }
+.stat-cell.pending .stat-num { color: #e6a23c; }
+.stat-cell.approved .stat-num { color: #2b5c4a; }
+.stat-cell.rejected .stat-num { color: #c0392b; }

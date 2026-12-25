@@ -1,0 +1,41 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+
+  <block wx:elif="{{records.length === 0}}">
+    <view class="empty">暂无登记记录</view>
+  </block>
+
+  <block wx:else>
+    <view class="card record" wx:for="{{records}}" wx:key="_id">
+      <view class="row between">
+        <view class="row">
+          <view class="name">{{item.name}}</view>
+          <view wx:if="{{item.plateNo}}" class="tag">{{item.plateNo}}</view>
+        </view>
+        <view class="tag tag-{{item.status}}">
+          {{item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '未通过')}}
+        </view>
+      </view>
+
+      <view class="divider"></view>
+      <view wx:if="{{item.gateName}}" class="line"><span class="muted">门口</span>【{{item.communityName || '未分组'}}】{{item.gateName}}</view>
+      <view class="line line-phone">
+        <span class="muted">手机号</span>
+        <view class="grow">{{item.phone}}</view>
+        <button class="btn btn-ghost btn-sm btn-call" data-phone="{{item.phone}}" bindtap="callPhone">拨打</button>
+        <!-- <button class="btn btn-primary btn-sm" data-phone="{{item.phone}}" bindtap="callPhone">拨打</button> -->
+      </view>
+      <view class="line"><span class="muted">事由</span>{{item.reason}}</view>
+      <view class="line"><span class="muted">时间段</span>{{item.visitStart}} 至 {{item.visitEnd}}</view>
+      <view wx:if="{{item.reviewNote}}" class="line"><span class="muted">审核备注</span>{{item.reviewNote}}</view>
+
+      <view class="divider"></view>
+      <view class="actions">
+        <button wx:if="{{!isStaff && (item.status === 'pending' || item.status === 'rejected')}}"
+                class="btn btn-ghost btn-sm" data-id="{{item._id}}" bindtap="editRecord">修改</button>
+        <button wx:if="{{isAdmin}}"
+                class="btn btn-danger btn-sm" data-id="{{item._id}}" bindtap="deleteRecord">删除</button>
+      </view>
+    </view>
+  </block>
+</view>

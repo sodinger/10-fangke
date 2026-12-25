@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="tip">以下为待审核登记，请核对访客信息与访问时间段。</view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <block wx:elif="{{records.length === 0}}">
+    <view class="empty">暂无待审核登记</view>
+  </block>
+
+  <block wx:else>
+    <view class="card record" wx:for="{{records}}" wx:key="_id">
+      <view class="row between">
+        <view class="name">{{item.name}}</view>
+        <view class="tag tag-pending">待审核</view>
+      </view>
+      <view class="divider"></view>
+      <view wx:if="{{item.gateName}}" class="line"><span class="muted">门口</span>【{{item.communityName || '未分组'}}】{{item.gateName}}</view>
+      <view class="line"><span class="muted">车牌</span>{{item.plateNo || '无'}}</view>
+      <view class="line"><span class="muted">手机号</span>{{item.phone}}</view>
+      <view class="line"><span class="muted">事由</span>{{item.reason}}</view>
+      <view class="line"><span class="muted">时间段</span>{{item.visitStart}} 至 {{item.visitEnd}}</view>
+      <view class="divider"></view>
+      <view class="actions">
+        <button class="btn btn-primary btn-sm" data-id="{{item._id}}" data-decision="approved" bindtap="review">通过</button>
+        <button class="btn btn-danger btn-sm" data-id="{{item._id}}" data-decision="rejected" bindtap="review">不通过</button>
+      </view>
+    </view>
+  </block>
+</view>

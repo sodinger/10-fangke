@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="summary">
+    <view class="summary-num">{{totalToday}}</view>
+    <view class="summary-label">今日来访总数</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{gates.length === 0}}" class="empty">暂无门口数据</view>
+
+  <view wx:else class="card list">
+    <view class="stat-item" wx:for="{{gates}}" wx:key="gateId">
+      <view class="stat-head">【{{item.communityName || '未分组'}}】{{item.gateName}}</view>
+      <view class="stat-grid">
+        <view class="stat-cell">
+          <view class="stat-num">{{item.today}}</view>
+          <view class="stat-label">今日</view>
+        </view>
+        <view class="stat-cell pending">
+          <view class="stat-num">{{item.pending}}</view>
+          <view class="stat-label">待审</view>
+        </view>
+        <view class="stat-cell approved">
+          <view class="stat-num">{{item.approved}}</view>
+          <view class="stat-label">通过</view>
+        </view>
+        <view class="stat-cell rejected">
+          <view class="stat-num">{{item.rejected}}</view>
+          <view class="stat-label">未通过</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

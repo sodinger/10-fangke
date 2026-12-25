@@ -1,0 +1,124 @@
+.note {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  line-height: 1.8;
+  padding: 20rpx 0;
+}
+
+/* 小按钮（顶部「+ 新增」）：与门卫管理页保持一致，flex:none 防止被拉伸 */
+.btn-sm {
+  flex: 0 0 auto;
+  height: 60rpx;
+  font-size: 26rpx;
+  padding: 0 24rpx;
+  margin-top: 0;
+}
+
+/* 弹窗内多个整行按钮之间留间距 */
+.modal .btn-block + .btn-block {
+  margin-top: 20rpx;
+}
+
+.tag-approved {
+  margin-top: 0;
+}
+
+/* 工作人员列表 */
+.staff-list {
+  margin-top: 8rpx;
+}
+
+.staff-item {
+  position: relative;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.staff-item:last-child {
+  border-bottom: none;
+}
+
+.staff-name {
+  font-size: 30rpx;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.staff-openid {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+  word-break: break-all;
+}
+
+.staff-gates {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  margin-top: 12rpx;
+}
+
+/* 自己的标记：行内展示，与门卫管理页一致，避免绝对定位压住名字 */
+.self {
+  font-size: 20rpx;
+  color: var(--brand);
+  font-weight: 400;
+}
+
+/* 门口多选 chips */
+.gate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.gate-chip {
+  padding: 12rpx 24rpx;
+  border: 1rpx solid #ccc;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.gate-chip-on {
+  border-color: #2b5c4a;
+  background: #2b5c4a;
+  color: #fff;
+}
+
+/* 编辑弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.modal {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modal-close {
+  font-size: 32rpx;
+  color: var(--ink-3);
+  padding: 0 8rpx;
+}

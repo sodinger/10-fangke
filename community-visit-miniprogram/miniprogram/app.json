@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/submit-form/submit-form",
+    "pages/submit-result/submit-result",
+    "pages/record-list/record-list",
+    "pages/contact/contact"
+  ],
+  "subpackages": [
+    {
+      "root": "packageManage",
+      "name": "manage",
+      "pages": [
+        "pages/review/review",
+        "pages/role-manage/role-manage",
+        "pages/community-manage/community-manage",
+        "pages/gate-manage/gate-manage",
+        "pages/guard-manage/guard-manage",
+        "pages/gate-stats/gate-stats",
+        "pages/contact-config/contact-config"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2b5c4a",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "万象社区访客登记",
+    "backgroundColor": "#f5f7f6",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

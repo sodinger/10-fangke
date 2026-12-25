@@ -1,0 +1,18 @@
+<view class="page result">
+  <view class="ok-icon">✓</view>
+  <view class="title">登记已提交</view>
+  <view class="subtitle">状态：待审核，请等待门卫审核</view>
+
+  <view class="card">
+    <view class="row between">
+      <view class="muted">登记编号</view>
+      <view class="subtitle">{{recordId}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="muted">审核结果可在「我的记录」中查看</view>
+  </view>
+
+  <button class="btn btn-primary btn-block" bindtap="goRecords">查看我的记录</button>
+  <button class="btn btn-ghost btn-block" bindtap="goContact">联系我们</button>
+  <button class="btn btn-ghost btn-block" bindtap="goHome">返回首页</button>
+</view>

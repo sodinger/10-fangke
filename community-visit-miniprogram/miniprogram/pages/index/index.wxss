@@ -1,0 +1,79 @@
+.hero {
+  padding: 36rpx 8rpx 28rpx;
+}
+
+.hero-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.hero-sub {
+  font-size: 26rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.menu-icon {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 20rpx;
+  background: var(--brand-light);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.menu-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.arrow {
+  font-size: 48rpx;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.oid {
+  max-width: 360rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 24rpx;
+  color: var(--brand);
+}
+
+.gate-list {
+  margin-top: 16rpx;
+}
+
+.gate-item {
+  font-size: 28rpx;
+  color: var(--ink);
+  padding: 14rpx 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.gate-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.foot {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  padding: 40rpx 0;
+}

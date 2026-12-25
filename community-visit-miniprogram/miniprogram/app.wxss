@@ -1,0 +1,178 @@
+/* app.wxss 全局样式 */
+page {
+  --brand: #2b5c4a;
+  --brand-light: #e8f0ec;
+  --ink: #1f2a25;
+  --ink-2: #5c6b63;
+  --ink-3: #96a29b;
+  --line: #e3e9e5;
+  --bg: #f5f7f6;
+  --card: #ffffff;
+  --danger: #c0392b;
+  --warn: #b8860b;
+  --ok: #2b5c4a;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+
+.page {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(31, 42, 37, 0.04);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.muted {
+  color: var(--ink-3);
+  font-size: 24rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  padding: 0 32rpx;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--brand-light);
+  color: var(--brand);
+}
+
+.btn-danger {
+  background: #fbeceb;
+  color: var(--danger);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  line-height: 1.8;
+}
+
+.tag-pending {
+  background: #fff6e5;
+  color: var(--warn);
+}
+
+.tag-approved {
+  background: var(--brand-light);
+  color: var(--ok);
+}
+
+.tag-rejected {
+  background: #fbeceb;
+  color: var(--danger);
+}
+
+.field {
+  margin-bottom: 28rpx;
+}
+
+.field-label {
+  font-size: 28rpx;
+  color: var(--ink-2);
+  margin-bottom: 12rpx;
+}
+
+.field-label .req {
+  color: var(--danger);
+  margin-right: 4rpx;
+}
+
+.input, .textarea, .picker {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fafbfb;
+  border: 2rpx solid var(--line);
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+/* 单行输入框：固定高度 + 行高垂直居中，去掉上下 padding 防止文字被裁切 */
+.input {
+  height: 88rpx;
+  line-height: 84rpx;
+  padding: 0 20rpx;
+}
+
+.textarea {
+  min-height: 140rpx;
+  padding: 18rpx 20rpx;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88rpx;
+  padding: 18rpx 20rpx;
+}
+
+.divider {
+  height: 2rpx;
+  background: var(--line);
+  margin: 24rpx 0;
+}
+
+.empty {
+  text-align: center;
+  color: var(--ink-3);
+  padding: 80rpx 0;
+  font-size: 28rpx;
+}

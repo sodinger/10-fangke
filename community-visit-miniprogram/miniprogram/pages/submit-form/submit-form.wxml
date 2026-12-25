@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="tip">请如实填写，提交后需门卫审核通过方可通行。</view>
+
+  <view class="card">
+    <view class="field-label">访问地点 <span class="req">*</span> <span class="muted">（扫码进入会自动带入）</span></view>
+    <view class="field">
+      <view class="field-label">小区</view>
+      <picker mode="selector" range="{{communities}}" range-key="name" value="{{communityIndex}}" bindchange="onCommunityChange">
+        <view class="picker {{communityIndex < 0 ? 'picker-placeholder' : ''}}">
+          {{communityIndex >= 0 ? communityName : '请选择小区'}}
+        </view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">门口</view>
+      <picker mode="selector" range="{{gates}}" range-key="name" value="{{gateIndex}}" bindchange="onGateChange" disabled="{{communityIndex < 0}}">
+        <view class="picker {{gateIndex < 0 ? 'picker-placeholder' : ''}}">
+          {{gateIndex >= 0 ? gateName : (communityIndex < 0 ? '请先选择小区' : '请选择门口')}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">车牌号 <span class="muted">（选填）</span></view>
+      <input class="input" value="{{plateNo}}" data-key="plateNo" bindinput="onField" placeholder="如：京A12345" />
+    </view>
+
+    <view class="field">
+      <view class="field-label"><span class="req">*</span>访客姓名</view>
+      <input class="input" value="{{name}}" data-key="name" bindinput="onField" placeholder="请输入姓名" />
+    </view>
+
+    <view class="field">
+      <view class="field-label"><span class="req">*</span>手机号</view>
+      <input class="input" type="number" maxlength="11" value="{{phone}}" data-key="phone" bindinput="onField" placeholder="11 位手机号" />
+    </view>
+
+    <view class="field">
+      <view class="field-label"><span class="req">*</span>出入事由</view>
+      <textarea class="textarea" value="{{reason}}" data-key="reason" bindinput="onField" placeholder="如：拜访 3 栋 502 住户" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">访问时间 <span class="muted">（默认当天，选择开始与结束时间）</span></view>
+    <view class="visit-date">访问日期：{{visitDate}}</view>
+    <view class="time-grid">
+      <view class="time-cell">
+        <view class="muted">开始时间</view>
+        <picker mode="time" value="{{startTime}}" bindchange="onStartTime">
+          <view class="picker">{{startTime}}</view>
+        </picker>
+      </view>
+      <view class="time-cell">
+        <view class="muted">结束时间</view>
+        <picker mode="time" value="{{endTime}}" bindchange="onEndTime">
+          <view class="picker">{{endTime}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block" disabled="{{submitting}}" bindtap="submit">
+    {{isEdit ? '重新提交审核' : '提交登记'}}
+  </button>
+</view>

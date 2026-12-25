@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="card">
+    <view class="field-label">{{editing ? '编辑门口' : '新增门口'}}</view>
+    <view class="field">
+      <picker mode="selector" range="{{communities}}" range-key="name" value="{{communityIndex}}" bindchange="onCommunityChange" disabled="{{editing}}">
+        <view class="picker-box">
+          <text>{{communityName || '请选择小区'}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+      <view class="picker-hint">新增门口前请先选择所属小区</view>
+    </view>
+    <view class="field">
+      <input class="input" value="{{name}}" data-key="name" bindinput="onField" placeholder="门口名称，如：东门" />
+    </view>
+    <view class="field">
+      <input class="input" value="{{note}}" data-key="note" bindinput="onField" placeholder="备注（选填）" />
+    </view>
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="save">{{editing ? '保存' : '添加'}}</button>
+      <button wx:if="{{editing}}" class="btn btn-ghost" bindtap="reset">取消</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{list.length === 0}}" class="empty">暂无门口，请先添加</view>
+
+  <view wx:else class="card list">
+    <view wx:if="{{hasDup}}" class="dup-bar">
+      <text class="dup-bar-text">检测到同名门口，请合并或删除多余项</text>
+      <button class="btn btn-ghost btn-sm" bindtap="dedupe">合并重复</button>
+    </view>
+    <view class="list-item" wx:for="{{list}}" wx:key="_id">
+      <view class="item-main">
+        <view class="item-name">{{item.name}}<text wx:if="{{item.duplicated}}" class="dup-tag">重复</text></view>
+        <view class="item-sub">{{item.communityName || ''}} {{item.note || '无备注'}} · {{item._id}}</view>
+      </view>
+      <view class="item-actions">
+        <button class="btn btn-ghost btn-sm" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="qrcode">门口码</button>
+        <button class="btn btn-ghost btn-sm" data-id="{{item._id}}" data-name="{{item.name}}" data-note="{{item.note}}" bindtap="edit">编辑</button>
+        <button class="btn btn-danger btn-sm" data-id="{{item._id}}" data-name="{{item.name}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="hint">门口码需在「角色管理」中把门口分配给门卫，访客扫码后登记记录会自动归属到该门口。</view>
+</view>

@@ -1,0 +1,63 @@
+.hero {
+  padding: 36rpx 8rpx 28rpx;
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.hero-sub {
+  font-size: 26rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+}
+
+.contact-card {
+  margin-bottom: 24rpx;
+}
+
+.c-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 20rpx;
+}
+
+.c-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 12rpx 0;
+}
+
+.c-label {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  margin-bottom: 4rpx;
+}
+
+.c-value {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.c-meta {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-top: 8rpx;
+}
+
+.btn-sm {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 36rpx;
+  font-size: 28rpx;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}

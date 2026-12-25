@@ -1,0 +1,21 @@
+.result {
+  text-align: center;
+  padding-top: 60rpx;
+}
+
+.ok-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24rpx;
+}
+
+.result .btn {
+  margin-top: 20rpx;
+}

@@ -1,0 +1,137 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">万象社区访客登记</view>
+    <view class="hero-sub">访客登记 · 门卫审核 · 通行留痕</view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <view>
+        <view class="title">当前身份</view>
+        <view class="subtitle">{{loading ? '识别中…' : (role === 'admin' ? '管理员' : (role === 'guard' ? '门卫' : '访客'))}}</view>
+      </view>
+      <view class="tag {{role === 'admin' ? 'tag-approved' : (role === 'guard' ? 'tag-pending' : '')}}">
+        {{loading ? '…' : role}}
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="row between">
+      <view class="muted">我的 openid</view>
+      <view class="oid" bindtap="copyOpenid">{{profile && profile.openid ? profile.openid : '—'}}</view>
+    </view>
+  </view>
+
+  <view class="card my-gates" wx:if="{{role === 'guard' && !loading}}">
+    <view class="title">我负责的小区门口（{{myGates.length}}）</view>
+    <view wx:if="{{!gatesLoaded}}" class="subtitle">加载中…</view>
+    <view wx:elif="{{myGates.length === 0}}" class="subtitle">尚未分配负责门口，请联系管理员</view>
+    <view wx:else class="gate-list">
+      <view class="gate-item" wx:for="{{myGates}}" wx:key="gateId">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="card menu" bindtap="goRegister">
+    <view class="menu-icon">登</view>
+    <view class="grow">
+      <view class="menu-title">访客登记</view>
+      <view class="subtitle">填写车牌、个人信息、出入事由与访问时间段</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card menu" bindtap="goMyRecords">
+    <view class="menu-icon">录</view>
+    <view class="grow">
+      <view class="menu-title">我的记录</view>
+      <view class="subtitle">查看审核状态，未通过可修改</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <block wx:if="{{isStaff}}">
+    <view class="card menu" bindtap="goReview">
+      <view class="menu-icon">审</view>
+      <view class="grow">
+        <view class="menu-title">审核登记</view>
+        <view class="subtitle">通过 / 不通过，可填写备注</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="goGateStats">
+      <view class="menu-icon">计</view>
+      <view class="grow">
+        <view class="menu-title">通行看板</view>
+        <view class="subtitle">按门口查看今日来访与审核统计</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="generateEntryQr">
+      <view class="menu-icon">码</view>
+      <view class="grow">
+        <view class="menu-title">门口登记码</view>
+        <view class="subtitle">生成二维码张贴在社区门口</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </block>
+
+  <block wx:if="{{isAdmin}}">
+    <view class="card menu" bindtap="goGateManage">
+      <view class="menu-icon">门</view>
+      <view class="grow">
+        <view class="menu-title">门口管理</view>
+        <view class="subtitle">管理各小区门口、生成门口登记码</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="goCommunityManage">
+      <view class="menu-icon">区</view>
+      <view class="grow">
+        <view class="menu-title">小区管理</view>
+        <view class="subtitle">新增、编辑小区档案</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="goRoleManage">
+      <view class="menu-icon">管</view>
+      <view class="grow">
+        <view class="menu-title">角色管理</view>
+        <view class="subtitle">管理员与工作人员角色维护</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="goGuardManage">
+      <view class="menu-icon">卫</view>
+      <view class="grow">
+        <view class="menu-title">门卫管理</view>
+        <view class="subtitle">门卫列表、负责门口、工作量与审核记录</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card menu" bindtap="goContactConfig">
+      <view class="menu-icon">系</view>
+      <view class="grow">
+      <view class="menu-title">联系信息管理</view>
+      <view class="subtitle">物业电话与微信号</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </block>
+
+  <view class="card menu" bindtap="goContact">
+    <view class="menu-icon">联</view>
+    <view class="grow">
+      <view class="menu-title">联系我们</view>
+      <view class="subtitle">拨打物业电话或复制微信号，咨询登记问题</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="foot">访客免登录登记 · 数据仅本人与工作人员可见</view>
+</view>

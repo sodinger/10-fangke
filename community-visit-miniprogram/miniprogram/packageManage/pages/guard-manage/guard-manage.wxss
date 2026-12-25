@@ -1,0 +1,189 @@
+.note {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  line-height: 1.8;
+  padding: 20rpx 0;
+}
+
+.btn-sm {
+  height: 60rpx;
+  font-size: 26rpx;
+  padding: 0 24rpx;
+  margin-top: 0;
+}
+
+.btn-block {
+  margin-top: 20rpx;
+}
+
+/* 门卫列表 */
+.guard-list {
+  margin-top: 8rpx;
+}
+
+.guard-item {
+  position: relative;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.guard-item:last-child {
+  border-bottom: none;
+}
+
+.guard-name {
+  font-size: 30rpx;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.self {
+  font-size: 20rpx;
+  color: var(--brand);
+  font-weight: 400;
+}
+
+.guard-openid {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+  word-break: break-all;
+}
+
+.guard-gates {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  margin-top: 12rpx;
+}
+
+/* 工作量 */
+.workload {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 16rpx 0;
+  background: #fafbfb;
+  border-radius: 12rpx;
+}
+
+.wl-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.wl-num {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.wl-pending { color: var(--warn); }
+.wl-today { color: var(--brand); }
+
+.wl-label {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 6rpx;
+}
+
+.wl-btn {
+  margin: 0 16rpx 0 0;
+}
+
+/* 门口多选 chips */
+.gate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.gate-chip {
+  padding: 12rpx 24rpx;
+  border: 1rpx solid #ccc;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.gate-chip-on {
+  border-color: #2b5c4a;
+  background: #2b5c4a;
+  color: #fff;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.modal {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modal-close {
+  font-size: 32rpx;
+  color: var(--ink-3);
+  padding: 0 8rpx;
+}
+
+/* 审核记录 */
+.history-list {
+  margin-top: 8rpx;
+}
+
+.history-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-name {
+  font-size: 28rpx;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.plate {
+  font-size: 22rpx;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.history-meta {
+  font-size: 24rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+}
+
+.history-note {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+}

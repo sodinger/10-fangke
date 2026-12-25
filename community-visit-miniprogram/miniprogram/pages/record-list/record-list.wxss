@@ -1,0 +1,43 @@
+.record .name {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-right: 16rpx;
+}
+
+.line {
+  font-size: 28rpx;
+  color: var(--ink);
+  margin: 8rpx 0;
+}
+
+.line .muted {
+  display: inline-block;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-sm {
+  height: 64rpx;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  padding: 0 28rpx;
+}
+
+.line-phone {
+  display: flex;
+  align-items: center;
+}
+
+.btn-call {
+  flex: 0 0 auto;
+  height: 70rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  padding: 0 20rpx;
+  margin-left: 50rpx;
+}
